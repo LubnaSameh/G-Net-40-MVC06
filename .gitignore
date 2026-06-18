@@ -8,8 +8,8 @@ obj/
 *.csproj.user
 
 ## wwwroot
-wwwroot/lib/
-wwwroot/uploads/
+**/wwwroot/lib/
+**/wwwroot/uploads/
 
 ## static mockups
 Member/
