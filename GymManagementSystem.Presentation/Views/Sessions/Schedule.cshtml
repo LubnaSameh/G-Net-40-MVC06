@@ -1,0 +1,76 @@
+@model IEnumerable<SessionDto>
+@{
+    ViewData["Title"] = "Sessions Schedule";
+    var days = new[] { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" };
+    var sessionsByDay = Model
+        .OrderBy(s => s.StartDate)
+        .GroupBy(s => s.StartDate.Date)
+        .ToDictionary(g => g.Key, g => g.ToList());
+}
+
+<div class="container-fluid page session-page">
+    <main role="main" class="pb-3">
+        <header class="d-flex justify-content-between mt-5 mb-4 align-items-center">
+            <div>
+                <h2 class="text-primary-color mb-0">Sessions Schedule</h2>
+                <p class="text-muted">All scheduled sessions by date</p>
+            </div>
+            <a asp-controller="Sessions" asp-action="Create" class="btn btn-primary rounded-pill px-3">+ Add Session</a>
+        </header>
+
+        @if (sessionsByDay.Any())
+        {
+            <div class="row">
+                @foreach (var day in sessionsByDay)
+                {
+                    <div class="col-12 col-lg-6 mb-4">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-header @(day.Key.Date == DateTime.Today ? "bg-primary text-white" : "bg-dark text-white")">
+                                <h5 class="mb-0">
+                                    @day.Key.ToString("dddd, MMMM dd") 
+                                    @if (day.Key.Date == DateTime.Today)
+                                    {
+                                        <span class="badge bg-light text-dark ms-2">Today</span>
+                                    }
+                                </h5>
+                            </div>
+                            <div class="card-body p-2">
+                                @foreach (var s in day.Value)
+                                {
+                                    <div class="border rounded p-2 mb-2 @(s.Status == "Ongoing" ? "border-success bg-success-subtle" : s.Status == "Upcoming" ? "border-primary" : "border-secondary bg-light")">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <strong>@s.Description</strong><br />
+                                                <small class="text-muted">
+                                                    @s.TimeRangeDisplay
+                                                </small><br />
+                                                <small>
+                                                    <span class="badge bg-info me-1">@s.CategoryName</span>
+                                                    <span class="text-muted">@s.TrainerName</span>
+                                                </small>
+                                            </div>
+                                            <div class="text-end">
+                                                <span class="badge @(s.Status == "Upcoming" ? "bg-primary" : s.Status == "Ongoing" ? "bg-success" : "bg-secondary") d-block mb-1">
+                                                    @s.Status
+                                                </span>
+                                                <small class="text-muted">@s.AvailableSlots slots</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="bi bi-calendar-event display-1 text-muted"></i>
+                <h4 class="mt-3 text-muted">No Sessions Scheduled</h4>
+                <p class="text-muted">Create your first session to see it here</p>
+            </div>
+        }
+    </main>
+</div>

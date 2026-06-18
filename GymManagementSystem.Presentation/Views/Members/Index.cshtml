@@ -48,8 +48,16 @@
                                 <tr>
                                     <td>
                                         <span class="avatar">
-                                            <img src="~/images/User.jpg" alt="Default Avatar" class="rounded-circle"
-                                                 style="width: 40px; height: 40px;" />
+                                            @if (!string.IsNullOrEmpty(member.Photo))
+                                            {
+                                                <img src="@member.Photo" alt="@member.Name" class="rounded-circle"
+                                                     style="width: 40px; height: 40px; object-fit: cover;" />
+                                            }
+                                            else
+                                            {
+                                                <img src="~/images/User.jpg" alt="Default Avatar" class="rounded-circle"
+                                                     style="width: 40px; height: 40px;" />
+                                            }
                                         </span>
                                     </td>
                                     <td><span>@member.Name</span></td>
@@ -78,7 +86,15 @@
                                                        class="dropdown-item d-flex align-items-center gap-3">
                                                         <img src="~/images/info 1.jpg" alt="info icon"
                                                              style="width: 20px; height: 20px;" />
-                                                        <span>View Health Record Data</span>
+                                                        <span>View Health Record</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a asp-controller="Members" asp-action="HealthRecordEdit" asp-route-id="@member.Id"
+                                                       class="dropdown-item d-flex align-items-center gap-3">
+                                                        <img src="~/images/edit.jpg" alt="edit icon"
+                                                             style="width: 20px; height: 20px;" />
+                                                        <span>Edit Health Record</span>
                                                     </a>
                                                 </li>
                                                 <li>

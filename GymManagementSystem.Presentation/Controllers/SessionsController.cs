@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using GymManagementSystem.BLL.DTOs;
@@ -6,6 +7,7 @@ using GymManagementSystem.Presentation.ViewModels;
 
 namespace GymManagementSystem.Presentation.Controllers;
 
+[Authorize]
 public class SessionsController : Controller
 {
     private readonly ISessionService _sessionService;
@@ -23,6 +25,12 @@ public class SessionsController : Controller
     }
 
     public async Task<IActionResult> Index()
+    {
+        var sessions = await _sessionService.GetAllSessionsAsync();
+        return View(sessions);
+    }
+
+    public async Task<IActionResult> Schedule()
     {
         var sessions = await _sessionService.GetAllSessionsAsync();
         return View(sessions);

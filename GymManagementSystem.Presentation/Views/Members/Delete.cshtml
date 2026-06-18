@@ -13,8 +13,8 @@
                 <form asp-controller="Members" asp-action="DeleteConfirmed" method="post" class="mt-4">
                     <input type="hidden" name="id" value="@ViewBag.MemberId" />
                     <div class="buttons d-flex justify-content-between gap-3">
-                        <a asp-controller="Members" asp-action="Index" class="btn-outline flex-fill">NO</a>
-                        <button type="submit" class="btn-fill flex-fill">Yes</button>
+                        <a asp-controller="Members" asp-action="Index" class="btn btn-outline-secondary flex-fill">NO</a>
+                        <button type="submit" class="btn btn-primary flex-fill">Yes</button>
                     </div>
                 </form>
             </div>

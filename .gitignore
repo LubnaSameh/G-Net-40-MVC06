@@ -1,37 +1,23 @@
-## .NET
+﻿## .NET
 bin/
 obj/
 *.user
 *.suo
-*.userosscache
-*.sln.docstats
-*.userprefs
-
-## Visual Studio
+*.sln.docstates
 .vs/
 *.csproj.user
-*.dbmdl
-*.jfm
 
-## JetBrains Rider
-.idea/
-*.sln.iml
-
-## macOS
-.DS_Store
-
-## Node / lib
-node_modules/
+## wwwroot
 wwwroot/lib/
+wwwroot/uploads/
 
-## Static mockups (not part of MVC)
-images/
+## static mockups
 Member/
 Plan/
 css/
 js/
 index.html
 
-## Temporary files
-*.tmp
-*.log
+## OS
+.DS_Store
+Thumbs.db

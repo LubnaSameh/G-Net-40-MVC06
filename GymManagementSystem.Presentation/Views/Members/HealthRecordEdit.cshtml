@@ -1,0 +1,63 @@
+@model HealthRecordViewModel
+@{
+    ViewData["Title"] = "Edit Health Record";
+}
+
+<div class="container">
+    <main role="main" class="pb-3">
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card shadow">
+                        <div class="card-header bg-primary text-white text-center py-4">
+                            <h3 class="mb-1">Edit Health Record</h3>
+                        </div>
+                        <div class="card-body p-4">
+                            <form asp-controller="Members" asp-action="HealthRecordEdit" asp-route-id="@ViewBag.MemberId" method="post">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Height (cm)</label>
+                                        <input asp-for="Height" class="form-control" />
+                                        <span asp-validation-for="Height" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Weight (kg)</label>
+                                        <input asp-for="Weight" class="form-control" />
+                                        <span asp-validation-for="Weight" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Blood Type</label>
+                                        <select asp-for="BloodType" class="form-select">
+                                            <option value="">Select</option>
+                                            <option value="A+">A+</option>
+                                            <option value="A-">A-</option>
+                                            <option value="B+">B+</option>
+                                            <option value="B-">B-</option>
+                                            <option value="O+">O+</option>
+                                            <option value="O-">O-</option>
+                                            <option value="AB+">AB+</option>
+                                            <option value="AB-">AB-</option>
+                                        </select>
+                                        <span asp-validation-for="BloodType" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Note</label>
+                                        <input asp-for="Note" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between gap-2 mt-4">
+                                    <a asp-controller="Members" asp-action="Index" class="btn btn-outline-secondary px-4">Back to List</a>
+                                    <button type="submit" class="btn btn-primary px-4">Save</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

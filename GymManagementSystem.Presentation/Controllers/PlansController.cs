@@ -1,8 +1,10 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using GymManagementSystem.BLL.Interfaces;
 
 namespace GymManagementSystem.Presentation.Controllers;
 
+[Authorize]
 public class PlansController : Controller
 {
     private readonly IPlanService _planService;

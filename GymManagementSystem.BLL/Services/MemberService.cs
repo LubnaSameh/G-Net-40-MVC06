@@ -86,7 +86,8 @@ public class MemberService : IMemberService
             Gender = dto.Gender,
             BuildingNumber = dto.BuildingNumber,
             City = dto.City,
-            Street = dto.Street
+            Street = dto.Street,
+            Photo = dto.Photo
         };
 
         _context.Members.Add(member);
@@ -119,6 +120,20 @@ public class MemberService : IMemberService
         member.Street = dto.Street;
 
         _context.Members.Update(member);
+        await _context.SaveChangesAsync();
+    }
+
+    public async Task UpdateHealthRecordAsync(int memberId, decimal height, decimal weight, string bloodType, string? note)
+    {
+        var hr = await _context.HealthRecords.FirstOrDefaultAsync(h => h.MemberId == memberId);
+        if (hr == null) return;
+
+        hr.Height = height;
+        hr.Weight = weight;
+        hr.BloodType = bloodType;
+        hr.Note = note;
+
+        _context.HealthRecords.Update(hr);
         await _context.SaveChangesAsync();
     }
 

@@ -42,6 +42,8 @@ public class CreateMemberViewModel
     [RegularExpression(@"^[a-zA-Z0-9\s]+$", ErrorMessage = "Street can only contain letters, numbers, and spaces")]
     public string Street { get; set; } = default!;
 
+    public IFormFile? Photo { get; set; }
+
     [Required(ErrorMessage = "Health record is required")]
     public HealthRecordViewModel HealthRecordViewModel { get; set; } = default!;
 }

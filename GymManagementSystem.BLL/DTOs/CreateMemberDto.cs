@@ -12,6 +12,7 @@ public class CreateMemberDto
     public int BuildingNumber { get; set; }
     public string City { get; set; } = string.Empty;
     public string Street { get; set; } = string.Empty;
+    public string? Photo { get; set; }
     public decimal Height { get; set; }
     public decimal Weight { get; set; }
     public string BloodType { get; set; } = string.Empty;

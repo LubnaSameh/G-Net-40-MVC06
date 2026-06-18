@@ -1,10 +1,13 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using GymManagementSystem.BLL.DTOs;
 using GymManagementSystem.BLL.Interfaces;
 using GymManagementSystem.Presentation.ViewModels;
 
 namespace GymManagementSystem.Presentation.Controllers;
 
+[Authorize]
 public class MembersController : Controller
 {
     private readonly IMemberService _memberService;
@@ -37,6 +40,8 @@ public class MembersController : Controller
             return View(model);
         }
 
+        var photoPath = await SavePhotoAsync(model.Photo);
+
         var dto = new CreateMemberDto
         {
             Name = model.Name,
@@ -47,15 +52,50 @@ public class MembersController : Controller
             BuildingNumber = model.BuildingNumber,
             City = model.City,
             Street = model.Street,
+            Photo = photoPath,
             Height = model.HealthRecordViewModel.Height,
             Weight = model.HealthRecordViewModel.Weight,
             BloodType = model.HealthRecordViewModel.BloodType,
             Note = model.HealthRecordViewModel.Note
         };
 
-        await _memberService.CreateMemberAsync(dto);
-        TempData["SuccessMessage"] = "Member Created Successfully";
-        return RedirectToAction(nameof(Index));
+        try
+        {
+            await _memberService.CreateMemberAsync(dto);
+            TempData["SuccessMessage"] = "Member Created Successfully";
+            return RedirectToAction(nameof(Index));
+        }
+        catch (DbUpdateException ex) when (ex.InnerException?.Message.Contains("IX_Members_Email") == true)
+        {
+            ModelState.AddModelError("Email", "This email is already in use by another member.");
+        }
+        catch (DbUpdateException ex) when (ex.InnerException?.Message.Contains("IX_Members_Phone") == true)
+        {
+            ModelState.AddModelError("Phone", "This phone number is already in use by another member.");
+        }
+        catch (DbUpdateException)
+        {
+            ModelState.AddModelError("", "A member with this email or phone already exists.");
+        }
+
+        TempData["ErrorMessage"] = "Member Failed To Create";
+        return View(model);
+    }
+
+    private async Task<string?> SavePhotoAsync(IFormFile? photo)
+    {
+        if (photo == null || photo.Length == 0) return null;
+
+        var uploadsDir = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", "members");
+        Directory.CreateDirectory(uploadsDir);
+
+        var fileName = $"{Guid.NewGuid()}{Path.GetExtension(photo.FileName)}";
+        var filePath = Path.Combine(uploadsDir, fileName);
+
+        using var stream = new FileStream(filePath, FileMode.Create);
+        await photo.CopyToAsync(stream);
+
+        return $"/uploads/members/{fileName}";
     }
 
     public async Task<IActionResult> MemberDetails(int id)
@@ -70,6 +110,38 @@ public class MembersController : Controller
         var healthRecord = await _memberService.GetHealthRecordAsync(id);
         if (healthRecord == null) return NotFound();
         return View(healthRecord);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> HealthRecordEdit(int id)
+    {
+        var healthRecord = await _memberService.GetHealthRecordAsync(id);
+        if (healthRecord == null) return NotFound();
+
+        var model = new HealthRecordViewModel
+        {
+            Height = healthRecord.Height,
+            Weight = healthRecord.Weight,
+            BloodType = healthRecord.BloodType,
+            Note = healthRecord.Note
+        };
+
+        ViewBag.MemberId = id;
+        return View(model);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> HealthRecordEdit(int id, HealthRecordViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            ViewBag.MemberId = id;
+            return View(model);
+        }
+
+        await _memberService.UpdateHealthRecordAsync(id, model.Height, model.Weight, model.BloodType, model.Note);
+        TempData["SuccessMessage"] = "Health record updated successfully";
+        return RedirectToAction(nameof(MemberDetails), new { id });
     }
 
     public async Task<IActionResult> EditMember(int id)

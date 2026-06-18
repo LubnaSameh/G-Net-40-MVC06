@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using GymManagementSystem.BLL.DTOs;
 using GymManagementSystem.BLL.Interfaces;
@@ -5,6 +6,7 @@ using GymManagementSystem.Presentation.ViewModels;
 
 namespace GymManagementSystem.Presentation.Controllers;
 
+[Authorize]
 public class TrainersController : Controller
 {
     private readonly ITrainerService _trainerService;

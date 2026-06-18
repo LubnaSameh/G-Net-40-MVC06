@@ -1,0 +1,59 @@
+@model CreateMembershipViewModel
+@{
+    ViewData["Title"] = "New Membership";
+}
+
+<div class="container">
+    <main role="main" class="pb-3">
+        <h3 class="mt-4 mb-4">New Membership</h3>
+
+        <form asp-controller="Memberships" asp-action="Create" method="post">
+            <div class="row g-3">
+                <div class="col-12 col-md-6">
+                    <label class="form-label">Member</label>
+                    <select asp-for="MemberId" class="form-select">
+                        <option value="">-- Select Member --</option>
+                        @foreach (var m in Model.Members)
+                        {
+                            <option value="@m.Id">@m.Name</option>
+                        }
+                    </select>
+                    <span asp-validation-for="MemberId" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label class="form-label">Plan</label>
+                    <select asp-for="PlanId" class="form-select">
+                        <option value="">-- Select Plan --</option>
+                        @foreach (var p in Model.Plans)
+                        {
+                            <option value="@p.Id">@p.Name</option>
+                        }
+                    </select>
+                    <span asp-validation-for="PlanId" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label class="form-label">Start Date</label>
+                    <input asp-for="StartDate" class="form-control" type="date" />
+                    <span asp-validation-for="StartDate" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label class="form-label">End Date</label>
+                    <input asp-for="EndDate" class="form-control" type="date" />
+                    <span asp-validation-for="EndDate" class="text-danger"></span>
+                </div>
+            </div>
+
+            <footer class="d-flex justify-content-end gap-3 mt-4">
+                <a asp-controller="Memberships" asp-action="Index" class="btn btn-outline-secondary px-4">Back</a>
+                <button type="submit" class="btn btn-primary px-4">Create</button>
+            </footer>
+        </form>
+    </main>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
